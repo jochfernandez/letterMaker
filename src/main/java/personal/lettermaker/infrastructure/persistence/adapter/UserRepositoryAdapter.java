@@ -6,6 +6,7 @@ import personal.lettermaker.domain.port.out.UserRepository;
 import personal.lettermaker.infrastructure.persistence.mapper.UserMapper;
 import personal.lettermaker.infrastructure.persistence.repository.UserMongoRepository;
 
+import java.util.List;
 import java.util.Optional;
 
 @Component
@@ -30,5 +31,12 @@ public class UserRepositoryAdapter implements UserRepository {
     @Override
     public Optional<User> findByEmail(String email) {
         return mongoRepository.findByEmail(email).map(UserMapper::toDomain);
+    }
+
+    @Override
+    public List<User> searchByDisplayNameContainingIgnoreCase(String displayName) {
+        return mongoRepository.searchByDisplayNameContainingIgnoreCase(displayName).stream()
+                .map(UserMapper::toDomain)
+                .toList();
     }
 }

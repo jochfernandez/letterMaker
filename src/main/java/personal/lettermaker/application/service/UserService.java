@@ -7,6 +7,8 @@ import personal.lettermaker.domain.exception.ResourceNotFoundException;
 import personal.lettermaker.domain.model.User;
 import personal.lettermaker.domain.port.out.UserRepository;
 
+import java.util.List;
+
 @Service
 public class UserService {
 
@@ -32,5 +34,9 @@ public class UserService {
     public User getByEmail(String email) {
         return userRepository.findByEmail(email)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found with email: " + email));
+    }
+
+    public List<User> searchByDisplayName(String displayName) {
+        return userRepository.searchByDisplayNameContainingIgnoreCase(displayName);
     }
 }

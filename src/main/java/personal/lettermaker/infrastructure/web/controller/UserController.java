@@ -14,6 +14,8 @@ import personal.lettermaker.application.dto.CreateUserRequest;
 import personal.lettermaker.application.dto.UserResponse;
 import personal.lettermaker.application.service.UserService;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
@@ -38,5 +40,12 @@ public class UserController {
     @GetMapping
     public UserResponse getByEmail(@RequestParam String email) {
         return UserResponse.from(userService.getByEmail(email));
+    }
+
+    @GetMapping("/search")
+    public List<UserResponse> search(@RequestParam String displayName) {
+        return userService.searchByDisplayName(displayName).stream()
+                .map(UserResponse::from)
+                .toList();
     }
 }

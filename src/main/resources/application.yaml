@@ -1,3 +1,19 @@
 spring:
+  autoconfigure:
+    exclude: org.springframework.ai.vectorstore.mongodb.autoconfigure.MongoDBAtlasVectorStoreAutoConfiguration
   application:
     name: letterMaker
+  ai:
+    google:
+      genai:
+        api-key: ${GOOGLE_GENAI_API_KEY:dummy-api-key}
+        transcription:
+          api-key: ${GOOGLE_GENAI_API_KEY:dummy-api-key}
+        embedding:
+          api-key: ${GOOGLE_GENAI_API_KEY:dummy-api-key}
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/letterMaker}
+
+server:
+  port: ${SERVER_PORT:8080}
